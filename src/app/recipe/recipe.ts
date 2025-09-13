@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { FormGroup, FormsModule, Validators, ReactiveFormsModule, FormControl } from '@angular/forms';
+import { FormGroup, FormsModule, Validators, ReactiveFormsModule, FormControl, FormBuilder } from '@angular/forms';
 import { MatFormField, MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 
@@ -8,6 +8,7 @@ import {MatTableDataSource, MatTableModule} from '@angular/material/table';
 import { HttpClient } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
 import Swal from 'sweetalert2';
+import { RecipeItem } from '../recipeitem';
 
 @Component({
   selector: 'app-recipe',
@@ -18,27 +19,17 @@ import Swal from 'sweetalert2';
   styleUrl: './recipe.css'
 })
 export class Recipe {
-  recipeForm!: FormGroup;
-  id: number =0;
-  title: string='';
-  description: string='';
-  ingredients: string='';
-  instructions: string='';
+  recipeForm: FormGroup;
   edit: boolean=false;
-  constructor(private http: HttpClient) {
-    this.getAllRecipes();
-  }
-
-
-  ngOnInit():void{
-    this.recipeForm = new FormGroup({
+  constructor(private http: HttpClient,private fb: FormBuilder) {
+    this.recipeForm = this.fb.group({
       id: new FormControl('', Validators.required),
       title: new FormControl('', Validators.required),
       description: new FormControl('', Validators.required),
       ingredients: new FormControl('', Validators.required),
-      instructions: new FormControl('', Validators.required),
-      image_url: new FormControl('', Validators.required)
+      instructions: new FormControl('', Validators.required)
     });
+    this.getAllRecipes();
   }
 
   displayedColumns: string[] = ['id','title', 'description', 'ingredients', 'instructions','action'];
@@ -47,14 +38,8 @@ export class Recipe {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
   onAdd():void{
-
-      let body = {
-        title: this.title,
-        description: this.description,
-        ingredients: this.ingredients,
-        instructions: this.instructions
-      }
-      this.http.post('http://localhost:8181/api/recipes', body).subscribe((resultData:any)=>{
+      const recipe: RecipeItem = this.recipeForm.value;
+      this.http.post('http://localhost:8181/api/recipes', recipe).subscribe(()=>{
         Swal.fire({
           icon:"success",
           title:"Recipe Added Successfully",
@@ -97,34 +82,19 @@ deleteItem(item: any) {
     }
   });
 }
-editItem(item: any) {
+editItem(item: RecipeItem) {
   this.edit = true;
-  this.id = item.id;
-  this.title = item.title;
-  this.description = item.description;
-  this.ingredients = item.ingredients;
-  this.instructions = item.instructions;
+  console.log("item: ", item );
+  this.recipeForm.setValue(item);
 }
 clear() {
-  this.recipeForm.reset;
-
-  this.id =0;
-  this.title='';
-  this.description='';
-  this.ingredients='';
-  this.instructions='';
+  this.recipeForm.reset();
   this.edit = false;
 }
 
 onUpdate() {
-  let body = {
-        id: this.id,
-        title: this.title,
-        description: this.description,
-        ingredients: this.ingredients,
-        instructions: this.instructions
-      }
-      this.http.put('http://localhost:8181/api/recipes', body).subscribe((resultData:any)=>{
+  const recipe: RecipeItem = this.recipeForm.value;
+      this.http.put('http://localhost:8181/api/recipes', recipe).subscribe(()=>{
         Swal.fire({
           icon:"success",
           title:"Recipe Updated Successfully",

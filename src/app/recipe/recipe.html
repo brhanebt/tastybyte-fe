@@ -2,33 +2,43 @@
     <div class="row">
         <div class="col-md-4">
             <h3>Add Recipe</h3>
-            <!-- <br/>
+            <br/>
             <div class="card card-body bg-light">
                 <form [formGroup]="recipeForm">
-                    <mat-form-field class="example-full-width">
-                        <mat-label>Name</mat-label>
+                    @if (edit) {
+                        <mat-form-field>
+                            <mat-label>No.</mat-label>
+                            <input matInput placeholder="Ex. 1" formControlName="id" readonly>
+                        </mat-form-field>
+                    }
+                    <mat-form-field>
+                        <mat-label>Title</mat-label>
                         <input matInput placeholder="Ex. Pizza" formControlName="title">
                     </mat-form-field>
-                    <mat-form-field class="short-description">
+                    <mat-form-field>
                         <mat-label>Short Description</mat-label>
                         <textarea matInput placeholder="Ex. Chicken Pizza with cheese..." formControlName="description"></textarea>
                     </mat-form-field>
-                    <mat-form-field class="ingredients">
+                    <mat-form-field>
                         <mat-label>Ingredients</mat-label>
                         <textarea matInput placeholder="Ex. 1. Bake powder 1/4 kg 2. Water 1 litre 3. Chicken 1/6 4. Cheese..." formControlName="ingredients"></textarea>
                     </mat-form-field>
-                    <mat-form-field class="instructions">
+                    <mat-form-field>
                         <mat-label>Instructions</mat-label>
                         <textarea matInput placeholder="Ex. 1. Bake powder with water 2. ..." formControlName="instructions"></textarea>
                     </mat-form-field>
                     <br/>
-                    <button type="button" class="btn btn-primary" (click)="onAdd()">Add</button>
+                    @if(!edit){
+                        <button type="submit" class="btn btn-primary" (ngSubmit)="onAdd()">Add Recipe</button>
+                    } @else {
+                        <button type="submit" class="btn btn-primary" (ngSubmit)="onUpdate()">Update Recipe</button>
+                    }
                     <button type="button" class="btn btn-warning" (click)="clear()">Clear</button>
                 </form>
-            </div> -->
+            </div>
 
 
-            <br/>
+            <!-- <br/>
             <div class="card card-body bg-light">
                 <form [formGroup]="recipeForm">
                     @if (edit) {
@@ -61,7 +71,7 @@
                     }
                     <button type="button" class="btn btn-warning" (click)="clear()">Clear</button>
                 </form>
-            </div>
+            </div> -->
         </div>
         <div class="col-md-8">
             <h3>Recipes view</h3>
