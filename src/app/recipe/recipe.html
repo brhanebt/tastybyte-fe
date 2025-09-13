@@ -1,0 +1,130 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <h3>Add Recipe</h3>
+            <!-- <br/>
+            <div class="card card-body bg-light">
+                <form [formGroup]="recipeForm">
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Name</mat-label>
+                        <input matInput placeholder="Ex. Pizza" formControlName="title">
+                    </mat-form-field>
+                    <mat-form-field class="short-description">
+                        <mat-label>Short Description</mat-label>
+                        <textarea matInput placeholder="Ex. Chicken Pizza with cheese..." formControlName="description"></textarea>
+                    </mat-form-field>
+                    <mat-form-field class="ingredients">
+                        <mat-label>Ingredients</mat-label>
+                        <textarea matInput placeholder="Ex. 1. Bake powder 1/4 kg 2. Water 1 litre 3. Chicken 1/6 4. Cheese..." formControlName="ingredients"></textarea>
+                    </mat-form-field>
+                    <mat-form-field class="instructions">
+                        <mat-label>Instructions</mat-label>
+                        <textarea matInput placeholder="Ex. 1. Bake powder with water 2. ..." formControlName="instructions"></textarea>
+                    </mat-form-field>
+                    <br/>
+                    <button type="button" class="btn btn-primary" (click)="onAdd()">Add</button>
+                    <button type="button" class="btn btn-warning" (click)="clear()">Clear</button>
+                </form>
+            </div> -->
+
+
+            <br/>
+            <div class="card card-body bg-light">
+                <form [formGroup]="recipeForm">
+                    @if (edit) {
+                        <mat-form-field class="example-full-width">
+                            <mat-label>No.</mat-label>
+                            <input matInput placeholder="Ex. 1" [ngModelOptions]="{standalone:true}" [(ngModel)]="id" readonly>
+                        </mat-form-field>
+                    }
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Name</mat-label>
+                        <input matInput placeholder="Ex. Pizza" [ngModelOptions]="{standalone:true}" [(ngModel)]="title">
+                    </mat-form-field>
+                    <mat-form-field class="short-description">
+                        <mat-label>Short Description</mat-label>
+                        <textarea matInput placeholder="Ex. Chicken Pizza with cheese..." [ngModelOptions]="{standalone:true}" [(ngModel)]="description"></textarea>
+                    </mat-form-field>
+                    <mat-form-field class="ingredients">
+                        <mat-label>Ingredients</mat-label>
+                        <textarea matInput placeholder="Ex. 1. Bake powder 1/4 kg 2. Water 1 litre 3. Chicken 1/6 4. Cheese..." [ngModelOptions]="{standalone:true}" [(ngModel)]="ingredients"></textarea>
+                    </mat-form-field>
+                    <mat-form-field class="instructions">
+                        <mat-label>Instructions</mat-label>
+                        <textarea matInput placeholder="Ex. 1. Bake powder with water 2. ..." [ngModelOptions]="{standalone:true}" [(ngModel)]="instructions"></textarea>
+                    </mat-form-field>
+                    <br/>
+                    @if(edit){
+                        <button type="button" class="btn btn-primary" (click)="onUpdate()">Update</button>
+                    } @else {
+                        <button type="button" class="btn btn-primary" (click)="onAdd()">Add</button>
+                    }
+                    <button type="button" class="btn btn-warning" (click)="clear()">Clear</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h3>Recipes view</h3>
+            <hr/>
+            <div class="card card-body bg-light">
+                <div class="mat-elevation-z8">
+                    <table mat-table [dataSource]="dataSource">
+
+                        <!-- Id Column -->
+                        <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef> No. </th>
+                        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+                        </ng-container>
+
+                        <!-- Title Column -->
+                        <ng-container matColumnDef="title">
+                        <th mat-header-cell *matHeaderCellDef> Title. </th>
+                        <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+                        </ng-container>
+
+                        <!-- Description -->
+                        <ng-container matColumnDef="description">
+                        <th mat-header-cell *matHeaderCellDef> Description </th>
+                        <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+                        </ng-container>
+
+                        <!-- Ingredients Column -->
+                        <ng-container matColumnDef="ingredients">
+                        <th mat-header-cell *matHeaderCellDef> Ingredients </th>
+                        <td mat-cell *matCellDef="let element"> {{element.ingredients}} </td>
+                        </ng-container>
+
+                        <!-- Instructions Column -->
+                        <ng-container matColumnDef="instructions">
+                        <th mat-header-cell *matHeaderCellDef> Instructions </th>
+                        <td mat-cell *matCellDef="let element"> {{element.instructions}} </td>
+                        </ng-container>
+
+                        <!-- Action Column -->
+                        <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef> Action </th>
+                        <td mat-cell *matCellDef="let element"> 
+                            <!-- <button type="button" class="btn btn-link" (click)="viewDetails(row)"><mat-icon fontIcon="unfold_more" aria-hidden="false" aria-label="Example thumbs up SVG icon"></mat-icon></button> -->
+                            <button type="button" class="btn btn-link" (click)="editItem(element)"><mat-icon fontIcon="edit" aria-hidden="false" aria-label="Example thumbs up SVG icon"></mat-icon></button>
+                            <button type="button" class="btn btn-link" (click)="deleteItem(element)"><mat-icon fontIcon="delete" aria-hidden="false" aria-label="Example thumbs up SVG icon"></mat-icon></button>
+                        </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    </table>
+
+                    <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                                    showFirstLastButtons
+                                    aria-label="Select page of recipe items">
+                    </mat-paginator>
+                </div>
+
+                
+  
+            </div>
+
+        </div>
+
+    </div>
+</div>
